@@ -1,0 +1,15 @@
+# Unity generated files
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Ll]ogs/
+UserSettings/
+# .NET
+bin/
+obj/
+Api/appsettings.Development.json
+# OS/editor
+.DS_Store
+.vs/
+.vscode/
