@@ -1,4 +1,4 @@
-# Marine Simulator Game
+# Harboursafe Simulator Game
 
 HarborSafe is a small-boat harbor approach training scenario with a Unity/C# simulation, a SQL Server session API, and a browser dashboard.
 
