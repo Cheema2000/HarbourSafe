@@ -1,6 +1,6 @@
-# HarborSafe — Marine Simulator Portfolio Project
+# Marine Simulator Game
 
-A portfolio starter aimed at the Virtual Marine software/game developer role. HarborSafe is a small-boat harbor approach training scenario with a Unity/C# simulation, a SQL Server session API, and a browser dashboard.
+HarborSafe is a small-boat harbor approach training scenario with a Unity/C# simulation, a SQL Server session API, and a browser dashboard.
 
 ## What it demonstrates
 
@@ -69,15 +69,6 @@ Example payload:
   "score": 92
 }
 ```
-
-## Suggested portfolio polish
-
-- Replace the cube with a free/licensed low-poly RIB and build a simple harbor from modular assets.
-- Add wake, buoy markers, sound cues, weather presets, and a replay/ghost track.
-- Record instructor events and scenario outcomes, then add filters and trend charts to the dashboard.
-- Profile on a target device, capture a short video, and document one measured optimization.
-- Add automated tests for API validation and the pure math in the vessel model; add a Unity play-mode test for scenario completion.
-- Keep the README honest: explain that the hydrodynamics are simplified and describe how you would validate them with a subject-matter expert.
 
 ## Repository layout
 
