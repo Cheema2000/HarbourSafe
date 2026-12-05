@@ -1,41 +1,15 @@
-# HarborSafe — Boat Handling Simulation
+# HarborSafe — Marine Simulator Portfolio Project
 
-HarborSafe is a small learning project: a boat-handling exercise built in Unity where you steer a boat into a harbor and stop it in a target zone. Each finished run is saved through an ASP.NET Core API into SQL Server and shown on a web dashboard.
+A portfolio starter aimed at the Virtual Marine software/game developer role. HarborSafe is a small-boat harbor approach training scenario with a Unity/C# simulation, a SQL Server session API, and a browser dashboard.
 
-I built it to learn how a game, a backend API, a database and a web page fit together as one system, and to practice Unity physics in C#.
+## What it demonstrates
 
-## What I learned
-
-**Unity and game physics**
-- Moving a boat with forces instead of setting its position: thrust, sideways water resistance, wind, current and drag that grows with speed squared, so the boat has a natural top speed.
-- Why physics code goes in `FixedUpdate` (a fixed time step) while keyboard input goes in `Update` (every frame).
-- Making the rudder realistic: it only works when water flows past it, so it does nothing when the boat is stopped and steers the opposite way in reverse.
-- Splitting a game into small components: the boat (`BoatController`), the rules (`TrainingScenario`), the on-screen display (`HarborSafeGameManager`) and the network code (`SessionClient`).
-- Recording a result at the exact moment it happens. My first version kept the timer running and re-scored the run when I pressed Enter, so driving around afterwards changed the saved result.
-- Unity's package manifest: features like `UnityWebRequest` and `JsonUtility` live in modules that have to be listed in `Packages/manifest.json`.
-
-**Backend API (C# / ASP.NET Core)**
-- Building a small API with minimal endpoints, validating input before it reaches the database, and returning proper status codes (201 Created, 404, 503).
-- Writing SQL with parameters instead of joining strings, which prevents SQL injection.
-- Dates from SQL Server have no time zone attached. I had to mark them as UTC, otherwise the browser showed the wrong time.
-- How `launchSettings.json` sets the environment (Development) and port when you run `dotnet run`, and why the API couldn't find its connection string without it.
-- CORS: why a page opened from disk sends the origin `null`, and why allowing that should be limited to development.
-
-**Database**
-- Designing a table with constraints (score 0–100, no negative times) and an index for the "most recent sessions" query.
-- Running SQL Server on a Mac inside Docker, and creating the database with `sqlcmd` inside the container.
-
-**Web dashboard**
-- Calling an API with `fetch`, handling errors, and escaping text before putting it into HTML.
-- Labelling numbers honestly: the summary cards only cover the latest 50 sessions, so they say so.
-
-**Tools and troubleshooting**
-- Using git and the GitHub CLI to create the repository and push it.
-- Keeping secrets out of git: the real settings file with the database password is in `.gitignore`; only an example file with a placeholder is committed.
-- Problems I hit and fixed along the way:
-  - `gh auth login` failed with "permission denied" because my `~/.config` folder was owned by `root`. Fixed with `sudo chown`.
-  - Docker failed with an "input/output error" while downloading SQL Server because my disk was full.
-  - The API reported "Database connection failed" because I had edited the example settings file instead of the real one.
+- **Game/simulation:** Unity 2022.3 LTS or newer, 3D scene setup, Rigidbody-based vessel motion, rudder/throttle controls, wind/current disturbances, and an objective-driven training scenario.
+- **Object-oriented C#:** small focused components, dependency injection at the API boundary, immutable request/response records, and a repository class that keeps SQL out of the endpoint handlers.
+- **Physics and performance:** force-based movement applied in `FixedUpdate` with input smoothed in `Update`, configurable coefficients, and a development HUD for inspecting state.
+- **Database:** SQL Server schema for training sessions, parameterized queries, health endpoint, and session persistence.
+- **Web:** responsive HTML/CSS/JavaScript dashboard that calls the API and displays saved sessions.
+- **Engineering practices:** setup notes, API contract, extension ideas, and a suggested GitHub demo checklist.
 
 ## How it works
 
@@ -135,11 +109,14 @@ Example `POST` body:
 }
 ```
 
-## What I want to add next
-- A boat model and harbor scenery instead of a cube and a plane, plus buoys, wake and sound
-- Weather presets and a replay of each run
-- Automated tests for the API validation and the boat physics, and a Unity play-mode test for completing the exercise
-- Charts and filters on the dashboard
+## Suggested portfolio polish
+
+- Replace the cube with a free/licensed low-poly RIB and build a simple harbor from modular assets.
+- Add wake, buoy markers, sound cues, weather presets, and a replay/ghost track.
+- Record instructor events and scenario outcomes, then add filters and trend charts to the dashboard.
+- Profile on a target device, capture a short video, and document one measured optimization.
+- Add automated tests for API validation and the pure math in the vessel model; add a Unity play-mode test for scenario completion.
+- Keep the README honest: explain that the hydrodynamics are simplified and describe how you would validate them with a subject-matter expert.
 
 ## Project layout
 - `Unity/` — Unity project and C# scripts (`Assets/Scripts/Core`, `Assets/Scripts/Simulation`)
