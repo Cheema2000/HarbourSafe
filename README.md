@@ -58,6 +58,10 @@ Click **Refresh data** on the web dashboard to see every saved run, the completi
 
 ![Web dashboard showing summary cards (1 recent session, 100% completion rate, average score 17/100) and a table with one completed Harbor Approach run](docs/images/dashboard.png)
 
+The same runs also appear inside Moodle, through the [HarborSafe Moodle plugin](Moodle/local/harborsafe/README.md), under *Site administration → Reports → HarborSafe sessions*:
+
+![Moodle 4.5 page titled HarborSafe sessions, with summary cards (1 recent session, 100% completion rate, average score 17/100) and a table with one completed Harbor Approach run](docs/images/moodle-report.png)
+
 ## How it works
 
 ```text

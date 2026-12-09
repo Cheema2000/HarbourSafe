@@ -6,6 +6,8 @@ A small Moodle local plugin that reads saved HarborSafe training runs from the H
 - **Who can see it:** anyone with the `local/harborsafe:viewreport` capability (site managers by default, and site administrators)
 - **Moodle versions:** 4.1 to 4.5 (tested on 4.5 with PHP 8.3)
 
+![The HarborSafe sessions report in Moodle 4.5: summary cards and a table of training runs](../../../docs/images/moodle-report.png)
+
 The report lists all runs. It doesn't link runs to Moodle users, because the game doesn't record who played.
 
 ## Install
