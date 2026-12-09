@@ -71,13 +71,15 @@ Unity game
 ASP.NET Core API ──── parameterized SQL ────► SQL Server (TrainingSessions table)
             ▲
             │ HTTP GET
-Web dashboard (HTML/CSS/JS): summary cards and a table of recent runs
+            ├── Web dashboard (HTML/CSS/JS): summary cards and a table of recent runs
+            └── Moodle plugin (PHP): the same report inside Moodle
 ```
 
 1. **Physics.** Every physics step, `BoatController` pushes the boat forward according to the throttle, resists sideways sliding, adds wind and drag, and turns the boat with the rudder in proportion to its forward speed.
 2. **Rules.** Every frame, `TrainingScenario` checks the three goal conditions. When all are true, it records the time and score.
 3. **Saving.** Pressing Enter sends the result as JSON to `POST /api/sessions`. The API validates it and inserts a row. Each run is saved once; a failed save can be retried.
 4. **Dashboard.** The page calls `GET /api/sessions?take=50` and shows the completion rate, the average score and a table of runs.
+5. **Moodle report.** A Moodle local plugin (`local_harborsafe`) calls the same endpoint from the Moodle server and shows the runs under *Site administration → Reports → HarborSafe sessions*. Setup is in [Moodle/local/harborsafe/README.md](Moodle/local/harborsafe/README.md).
 
 The water physics is deliberately simplified. It is a learning project, not a real training or navigation system.
 
@@ -190,4 +192,5 @@ Example `POST` body:
 - `Api/` — ASP.NET Core API (`Program.cs`)
 - `Database/schema.sql` — SQL Server database, table and index
 - `Dashboard/` — web dashboard (HTML, CSS, JavaScript)
+- `Moodle/local/harborsafe/` — Moodle plugin that shows the runs as a Moodle report (PHP)
 - `docs/images/` — screenshots used in this README
