@@ -1,4 +1,4 @@
-# Harboursafe Simulator Game
+# Harborsafe Simulator Game
 
 HarborSafe is a small boat-handling game built in Unity. You steer a boat across the harbor and bring it to a gentle stop inside a target zone, lined up with the right heading. Each finished run is saved through an ASP.NET Core API into SQL Server and shown on a web dashboard.
 
